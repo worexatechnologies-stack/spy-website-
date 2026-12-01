@@ -15,6 +15,8 @@ const iconMap: Record<string, ElementType> = {
   Building2, UserCheck, Eye, Search, ShieldAlert, Heart, Monitor, Scale,
 };
 
+const MotionLink = motion(Link);
+
 // Trust pillar highlights
 const trustPillars = [
   {
@@ -182,14 +184,15 @@ export default function Services() {
                 const displayIndex = String(i + 1).padStart(2, '0');
 
                 return (
-                  <motion.div
+                  <MotionLink
                     key={service.id}
+                    to={`/services/${service.slug}`}
                     layout
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.35, delay: i * 0.05 }}
-                    className="group flex flex-col justify-between bg-white rounded-3xl p-5 sm:p-6 border border-black/8 hover:border-black/20 shadow-xs hover:shadow-xl transition-all duration-500 hover:-translate-y-1"
+                    className="group flex flex-col justify-between bg-white rounded-3xl p-5 sm:p-6 border border-black/8 hover:border-black/20 shadow-xs hover:shadow-xl transition-all duration-500 hover:-translate-y-1 cursor-pointer"
                   >
                     <div>
                       {/* Top: Elegant Framed Case Image */}
@@ -222,9 +225,7 @@ export default function Services() {
                       {/* Header & Title */}
                       <div className="flex items-start justify-between gap-3 mb-2.5">
                         <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0B0B0B] group-hover:text-logo-gold transition-colors duration-300 leading-snug">
-                          <Link to={`/services/${service.slug}`}>
-                            {formattedTitle}
-                          </Link>
+                          {formattedTitle}
                         </h3>
                         <div className="w-10 h-10 rounded-xl bg-black/4 border border-black/6 flex items-center justify-center shrink-0 text-[#0B0B0B] group-hover:bg-[#0B0B0B] group-hover:text-logo-gold group-hover:border-transparent transition-colors duration-300">
                           <Icon className="w-4.5 h-4.5" />
@@ -259,17 +260,14 @@ export default function Services() {
                         <span>100% Confidential</span>
                       </div>
 
-                      <Link
-                        to={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-2 text-xs font-poppins font-bold uppercase tracking-wider text-[#0B0B0B] group-hover:text-logo-gold transition-colors"
-                      >
+                      <span className="inline-flex items-center gap-2 text-xs font-poppins font-bold uppercase tracking-wider text-[#0B0B0B] group-hover:text-logo-gold transition-colors">
                         <span>Explore Details</span>
                         <div className="w-7 h-7 rounded-full bg-black/5 group-hover:bg-[#0B0B0B] group-hover:text-white flex items-center justify-center transition-all">
                           <ArrowRight className="w-3.5 h-3.5" />
                         </div>
-                      </Link>
+                      </span>
                     </div>
-                  </motion.div>
+                  </MotionLink>
                 );
               })}
             </AnimatePresence>

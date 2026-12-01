@@ -40,9 +40,29 @@ body {
 }
 
 .article-content p {
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.75;
+}
+
+.article-content li,
+.article-content [class*="border-t"] {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media (min-width: 640px) {
+  .article-content p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+
+  .article-content li {
+    text-align: justify;
+    text-justify: inter-word;
+  }
 }
 
 .glass {
